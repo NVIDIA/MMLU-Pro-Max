@@ -14,5 +14,5 @@
         "{question}{options}\nFor this question about {category} with 10 possible answers A, B, C, D, E, F, G, H, I, J choose the one that answers the question. If the problem is simple or straightforward, just provide the answer. If the answer is more complex, use a step-by-step approach and for each step briefly explain your reasoning. Always conclude with 'The best answer is (answer_letter)' where the (answer_letter) is one of 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I','J'. Let's think step by step.",
         "Read the question and options below, then determine the correct answer choice (A-J)\nQuestion: {question}{options}\n\nFor simple questions, provide a quick answer. For complicated ones, think step by step, break down the question into smaller problems and reach to a conclusion\nEnd your answer by stating:\nThe best answer is [the_answer_letter].\nwhere [the_answer_letter] is one of A, B, C, D, E, F, G, H, I, or J."
     ],
-    "generative_prompt": "The following is a question about {category}. Think step by step and then output the answer in the format of 'The answer is: $\\\\boxed{{answer}}$' at the end.\nQuestion: {question}",
+    "generative_prompt": "The following is a question about {category}. Think step by step and then output the answer in the format of 'The answer is: $\\\\boxed{{answer}}$' at the end.\nQuestion: {question}"
 }

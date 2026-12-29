@@ -20,11 +20,11 @@ class Postprocessor:
 class BinaryPostprocessor(Postprocessor):
     def process(self, data):
         def extract_answer(generation):
-            answer = generation.split("\n")
-            answer = [a for a in answer if a.strip()]
-            answer = answer[-1].lower().split("the answer is")[-1]
-            if len(answer) == 1:
-                answer = answer.lower().split("the answer provided is")[-1]
+            if not isinstance(generation, str) or not generation.strip():
+                return "unparsed"
+            answer = generation.rstrip().rsplit("\n", 1)[-1].lower()
+            for marker in ("the answer is", "the answer provided is"):
+                answer = answer.rsplit(marker, 1)[-1]
             if len(answer.split()) < 1:
                 return "unparsed"
             answer = "".join([c for c in answer.split()[0] if c.isalpha()])
@@ -46,7 +46,7 @@ class MCQPostprocessor(Postprocessor):
             for split_by in split_strings:
                 if split_by in model_answer.lower():
                     model_answer = model_answer.strip().lower().split(split_by)[-1]
-                    for c in ["(", ")", "*", "boxed", "{", "}", "\\", ",", '$', ":", "."]:
+                    for c in ["(", ")", "[", "]", "*", "boxed", "{", "}", "\\", ",", '$', ":", "."]:
                         model_answer = model_answer.replace(c, "").strip()
                     if len(model_answer) == 1:
                         if model_answer.upper() in LABELS:
